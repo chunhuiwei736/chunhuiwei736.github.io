@@ -1,0 +1,41 @@
+{% assign entries = include.entries %}
+{% assign base_path = include.base_path | default: '/notes/' %}
+{% assign kind = include.kind | default: 'Note' %}
+{% assign empty_message = include.empty_message | default: 'No entries have been added yet.' %}
+{% assign entry_count = entries.size | default: 0 %}
+
+{% if entry_count > 0 %}
+  <div class="academic-papers">
+    {% for entry in entries %}
+      {% assign entry_path = base_path | append: entry.id | append: '/' %}
+      {% assign versions = entry.versions %}
+      {% assign version_count = versions.size | default: 0 %}
+      {% assign latest_version = versions | first %}
+      {% if include.details %}
+        {% assign target = entry_path %}
+        {% assign link_label = 'View versions' %}
+      {% else %}
+        {% assign target = latest_version.pdf %}
+        {% assign link_label = 'View PDF' %}
+      {% endif %}
+      <article class="academic-paper">
+        <div class="academic-paper__meta">
+          <span>{{ kind | escape }}</span>
+          {% if version_count > 0 %}<span>{{ version_count }} {% if version_count == 1 %}version{% else %}versions{% endif %}</span>{% endif %}
+        </div>
+        <div class="academic-paper__content">
+          <h2>{% if target %}<a href="{{ target | relative_url }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
+          {% if entry.description %}<p>{{ entry.description | escape }}</p>{% endif %}
+          {% if latest_version %}<p>Latest upload: <time datetime="{{ latest_version.uploaded_at | escape }}">{{ latest_version.uploaded_label | split: ',' | first | escape }}</time></p>{% endif %}
+          {% if target %}
+            <div class="academic-paper__links">
+              <a href="{{ target | relative_url }}">{{ link_label }} <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>{{ empty_message | escape }}</p>
+{% endif %}

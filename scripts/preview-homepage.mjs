@@ -142,27 +142,41 @@ const parseScalar = (value) => {
 };
 
 const notes = JSON.parse(read("_data/notes.json"));
+const aiResults = JSON.parse(read("_data/ai_results.json"));
+const listSources = { "site.data.notes": notes, "site.data.ai_results": aiResults };
 const uploadedTime = (version, dateOnly = false) => `<time datetime="${escapeHtml(version.uploaded_at)}">${escapeHtml(dateOnly ? version.uploaded_label.split(",")[0] : version.uploaded_label)}</time>`;
 
-const noteList = () => notes.length ? `
+const includeParams = (source) => Object.fromEntries(
+  [...source.matchAll(/([a-zA-Z_][\w-]*)=('([^']*)'|"([^"]*)"|([^\s%]+))/g)]
+    .map((match) => [match[1], match[3] ?? match[4] ?? match[5]]),
+);
+
+const paperList = ({ entries = [], basePath = "/notes/", kind = "Note", details = false, emptyMessage = "No entries have been added yet." }) => {
+  if (!entries.length) return `<p>${escapeHtml(emptyMessage)}</p>`;
+
+  return `
   <div class="academic-papers">
-    ${notes.map((note) => {
-      const url = `/notes/${note.id}/`;
-      const latest = note.versions[0];
+    ${entries.map((entry) => {
+      const detailUrl = `${basePath}${entry.id}/`;
+      const latest = (entry.versions || [])[0];
+      const target = details ? detailUrl : latest?.pdf;
+      const linkLabel = details ? "View versions" : "View PDF";
+      const versionCount = (entry.versions || []).length;
       return `<article class="academic-paper">
         <div class="academic-paper__meta">
-          <span>Note</span>
-          <span>${note.versions.length} ${note.versions.length === 1 ? "version" : "versions"}</span>
+          <span>${escapeHtml(kind)}</span>
+          ${versionCount ? `<span>${versionCount} ${versionCount === 1 ? "version" : "versions"}</span>` : ""}
         </div>
         <div class="academic-paper__content">
-          <h2><a href="${escapeHtml(url)}">${escapeHtml(note.title)}</a></h2>
-          ${note.description ? `<p>${escapeHtml(note.description)}</p>` : ""}
+          <h2>${target ? `<a href="${escapeHtml(target)}">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title)}</h2>
+          ${entry.description ? `<p>${escapeHtml(entry.description)}</p>` : ""}
           ${latest ? `<p>Latest upload: ${uploadedTime(latest, true)}</p>` : ""}
-          <div class="academic-paper__links"><a href="${escapeHtml(url)}">View versions <span aria-hidden="true">→</span></a></div>
+          ${target ? `<div class="academic-paper__links"><a href="${escapeHtml(target)}">${linkLabel} <span aria-hidden="true">→</span></a></div>` : ""}
         </div>
       </article>`;
     }).join("")}
-  </div>` : "<p>No notes have been added yet.</p>";
+  </div>`;
+};
 
 const noteVersions = (page) => {
   const note = notes.find(({ id }) => id === page.note_id);
@@ -194,21 +208,31 @@ const noteVersions = (page) => {
 };
 
 const renderContent = (source, page) => stripFrontMatter(source)
-  .replace(/{%\s*include note-list\.html\s*%}/g, () => noteList())
+  .replace(/{%\s*include paper-list\.html([^%]*)%}/g, (_, parameters) => {
+    const values = includeParams(parameters);
+    return paperList({
+      entries: listSources[values.entries] || [],
+      basePath: values.base_path,
+      kind: values.kind,
+      details: values.details === "true",
+      emptyMessage: values.empty_message,
+    });
+  })
   .replace(/{%\s*include note-versions\.html\s*%}/g, () => noteVersions(page));
 
 // This lightweight preview renders the HTML-based academic pages.
 // GitHub Pages still builds the complete site with Jekyll.
-const pageUrls = new Set();
-const filenames = readdirSync(join(root, "_pages"), { withFileTypes: true })
+const pages = readdirSync(join(root, "_pages"), { withFileTypes: true })
   .filter((entry) => entry.isFile() && /\.(?:html|md)$/.test(entry.name))
-  .map((entry) => entry.name);
+  .map((entry) => {
+    const source = read(`_pages/${entry.name}`);
+    return { source, page: parseFrontMatter(source) };
+  })
+  .filter(({ page }) => page.academic_navigation === "true" && page.permalink);
 
-for (const filename of filenames) {
-  const source = read(`_pages/${filename}`);
-  const page = parseFrontMatter(source);
-  if (page.academic_navigation !== "true" || !page.permalink) continue;
-  pageUrls.add(page.permalink);
+const pageUrls = new Set(pages.map(({ page }) => page.permalink));
+
+for (const { source, page } of pages) {
   const classes = `academic-page${page.permalink === "/" ? " academic-home" : ""}`;
   const html = pageShell(
     page.title,

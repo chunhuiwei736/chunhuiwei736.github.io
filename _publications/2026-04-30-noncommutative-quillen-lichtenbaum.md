@@ -1,5 +1,5 @@
 ---
-title: "Noncommutative Quillen-Lichtenbaum Conjecture"
+title: "Algebraic and Semi-Topological Quillen–Lichtenbaum Comparisons for Singular Schemes"
 collection: publications
 category: preprints
 date: 2026-04-30
@@ -9,4 +9,4 @@ paperurl: "https://arxiv.org/abs/2604.27373"
 paperpdf: "https://arxiv.org/pdf/2604.27373"
 ---
 
-We establish isomorphism ranges for comparison maps between algebraic and topological K-groups and extend the Quillen-Lichtenbaum conjecture to a noncommutative setting.
+We compare algebraic and semi-topological Quillen–Lichtenbaum maps for coherent $G$-theory of singular complex schemes, proving isomorphism and injectivity ranges with finite coefficients and obtaining singular, equivariant, and coherent Hermitian comparisons.

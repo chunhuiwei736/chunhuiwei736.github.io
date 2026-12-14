@@ -9,8 +9,8 @@
 # Basic Site Settings
 #locale                   : "en-US"
 site_theme               : "default" # Currently available options are "default", "air"
-title                    : "Homepage"
-title_separator          : "-"
+title                    : "Chunhui Wei"
+title_separator          : "|"
 name                     : &name "Chunhui Wei"
 description              : &description "Chunhui Wei is a Ph.D. student at Zhejiang University working in complex geometry, complex algebraic geometry, and algebraic topology."   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://chunhuiwei736.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
@@ -38,7 +38,7 @@ author:
   googlescholar    : #"https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : #"https://orcid.org/yourorcidurl"
+  orcid            : "https://orcid.org/0000-0003-1084-6424"
   semantic         : # URL
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   researchgate     : # URL
@@ -48,7 +48,7 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  #github           : "academicpages"
+  github           : "chunhuiwei736"
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -142,14 +142,16 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+og_image                 : "og-card.png"   # Social media default site image (stored in /images/)
 og_description           : *description  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
+  type                   : Person # Person or Organization (defaults to Person)
+  name                   : "Chunhui Wei" # If the user or organization name differs from the site's name
   links: # An array of links to social media profiles
+    - "https://orcid.org/0000-0003-1084-6424"
+    - "https://github.com/chunhuiwei736"
 
 
 # Analytics
@@ -310,6 +312,7 @@ plugins:
   - jekyll-gist
   - jekyll-paginate
   - jekyll-redirect-from
+  - jekyll-sitemap
   - jemoji
 
 # Mimic GitHub Pages with --safe
@@ -318,6 +321,7 @@ whitelist:
   - jekyll-gist
   - jekyll-paginate
   - jekyll-redirect-from
+  - jekyll-sitemap
   - jemoji
 
 

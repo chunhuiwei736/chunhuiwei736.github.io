@@ -19,6 +19,7 @@ redirect_from:
     <p class="academic-hero__lead">I am a Ph.D. student at Zhejiang University working in complex geometry, complex algebraic geometry, and algebraic topology.</p>
     <p class="academic-hero__supervisor"><span>Ph.D. Supervisor</span><strong><a href="https://sites.google.com/view/songsun">Professor Song Sun</a></strong></p>
     <p class="academic-hero__email"><span>Email</span><a href="mailto:chunhuiwei@zju.edu.cn">chunhuiwei@zju.edu.cn</a></p>
+    <p class="academic-hero__email"><span>Elsewhere</span><a href="https://orcid.org/0000-0003-1084-6424">ORCID</a><a href="https://github.com/chunhuiwei736">GitHub</a></p>
   </div>
   <figure class="academic-portrait">
     <div class="academic-portrait__frame">

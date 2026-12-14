@@ -11,6 +11,9 @@ const previewCss = join(output, "assets", "css", "main.css");
 const port = Number(process.env.PORT || 4000);
 
 const read = (path) => readFileSync(join(root, path), "utf8");
+const siteConfig = read("_config.yml");
+const siteTitle = siteConfig.match(/^title\s*:\s*"([^"]*)"/m)?.[1] || "Chunhui Wei";
+const titleSeparator = siteConfig.match(/^title_separator\s*:\s*"([^"]*)"/m)?.[1] || "-";
 const stripFrontMatter = (source) =>
   source.replace(/^---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n/, "");
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -83,7 +86,7 @@ const masthead = `
         <nav id="site-nav" class="greedy-nav">
           <button aria-label="Open navigation"><span class="navicon"></span></button>
           <ul class="visible-links">
-            <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="/">Homepage</a></li>
+            <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="/">${escapeHtml(siteTitle)}</a></li>
             <li id="theme-toggle" class="masthead__menu-item persist tail">
               <a role="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></a>
             </li>
@@ -234,12 +237,17 @@ const pageUrls = new Set(pages.map(({ page }) => page.permalink));
 
 for (const { source, page } of pages) {
   const classes = `academic-page${page.permalink === "/" ? " academic-home" : ""}`;
+  const pageTitle = page.title.includes(siteTitle)
+    ? page.title
+    : `${page.title} ${titleSeparator} ${siteTitle}`;
   const html = pageShell(
-    page.title,
+    pageTitle,
     `<article class="splash ${classes}">${pageNavigation(page.academic_navigation_url || page.permalink)}<section class="page__content">${renderContent(source, page)}</section></article>`,
     classes,
   );
-  const destination = join(output, page.permalink, "index.html");
+  const destination = page.permalink.endsWith(".html")
+    ? join(output, page.permalink)
+    : join(output, page.permalink, "index.html");
   mkdirSync(dirname(destination), { recursive: true });
   writeFileSync(destination, html);
 }

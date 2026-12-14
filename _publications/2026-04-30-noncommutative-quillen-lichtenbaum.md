@@ -9,4 +9,4 @@ paperurl: "https://arxiv.org/abs/2604.27373"
 paperpdf: "https://arxiv.org/pdf/2604.27373"
 ---
 
-We compare algebraic and semi-topological Quillen–Lichtenbaum maps for coherent $G$-theory of singular complex schemes, proving isomorphism and injectivity ranges with finite coefficients and obtaining singular, equivariant, and coherent Hermitian comparisons.
+We compare algebraic and semi-topological Quillen–Lichtenbaum maps for coherent G-theory of singular complex schemes, proving isomorphism and injectivity ranges with finite coefficients and obtaining singular, equivariant, and coherent Hermitian comparisons.
